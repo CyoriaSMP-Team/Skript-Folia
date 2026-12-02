@@ -76,7 +76,7 @@ jobs:
             echo "folia_version=1.21.11"
             echo "folia_build=$BUILD"
             echo "plugin_jar=$JAR"
-            sha256sum runtime/plugins/Skript.jar
+            sha256sum runtime/folia.jar runtime/plugins/Skript.jar
           } | tee runtime/evidence.txt
 
       - name: Start Folia and verify Skript loads
@@ -110,6 +110,8 @@ jobs:
         with:
           name: skript-folia-1.21.11-runtime-evidence-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
+            runtime/folia.jar
+            runtime/plugins/Skript.jar
             runtime/folia.log
             runtime/evidence.txt
           if-no-files-found: warn
