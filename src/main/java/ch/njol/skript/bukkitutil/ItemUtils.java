@@ -330,9 +330,23 @@ public class ItemUtils {
 			TREE_TO_SAPLING_MAP.put(TreeType.PALE_OAK_CREAKING, Material.PALE_OAK_SAPLING);
 		}
 
-		// poplar
+		// poplar (26.3+): resolve API additions by name so older API baselines still compile.
 		if (Skript.isRunningMinecraft(26, 3)) {
-			TREE_TO_SAPLING_MAP.put(TreeType.POPLAR, Material.POPLAR_SAPLING);
+			addTreeSapling("POPLAR", "POPLAR_SAPLING");
+			addTreeSapling("RED_POPLAR", "POPLAR_SAPLING");
+			addTreeSapling("ORANGE_POPLAR", "POPLAR_SAPLING");
+			addTreeSapling("YELLOW_POPLAR", "POPLAR_SAPLING");
+		}
+	}
+
+	private static void addTreeSapling(String treeTypeName, String saplingMaterialName) {
+		try {
+			TreeType treeType = TreeType.valueOf(treeTypeName);
+			Material sapling = Material.matchMaterial(saplingMaterialName);
+			if (sapling != null)
+				TREE_TO_SAPLING_MAP.put(treeType, sapling);
+		} catch (IllegalArgumentException ignored) {
+			// This API version does not expose the requested tree type.
 		}
 	}
 
